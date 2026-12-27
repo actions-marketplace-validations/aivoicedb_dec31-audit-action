@@ -15,7 +15,7 @@ function plan(f) {
   return {
     oldVoiceId: f.oldVoiceId,
     voiceName: f.voiceName,
-    status: legacy ? 'Manual audition only' : 'Official replacement for December 31, 2026',
+    status: legacy ? 'Manual audition only' : f.alreadyBroken ? 'Broken now. Replace with the Voice Library voice' : f.voiceLibraryReplacement ? 'Voice Library replacement. The ID in the ElevenLabs table is broken' : 'Official replacement for December 31, 2026',
     candidateName: legacy ? f.suggestedAlternativeName : f.officialReplacementName,
     candidateId: id,
     auditionUrl: f.auditionUrl,

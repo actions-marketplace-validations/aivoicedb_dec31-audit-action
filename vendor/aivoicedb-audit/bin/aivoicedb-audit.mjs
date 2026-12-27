@@ -13,7 +13,9 @@ const RETIRING = [
   { id: 'iP95p4xoKVk53GoZ742B', name: 'Chris', rep: 'AaOhDHYJ1XLZk74lXhdE', repName: 'Caleb (Infinity)', slug: 'chris', severity: 'dec31' },
   { id: 'pqHfZKP75CvOlQylNhV4', name: 'Bill', rep: 'FrS6cKLB1wg4WYgPa9GW', repName: 'Wyatt (Infinity)', slug: 'bill', severity: 'dec31' },
   { id: 'SOYHLrjzK2X1ezoPC6cr', name: 'Harry', rep: '10NkTYmU7tSz3Kkl3Lex', repName: 'Kaelen (Infinity)', slug: 'harry', severity: 'dec31' },
-  { id: 'N2lVS1w4EtoT3dr4eOWO', name: 'Callum', rep: 'fs2OqxduwXgp9foh2xjK', repName: 'Callum (Infinity)', slug: 'callum', severity: 'dec31' },
+  { id: 'N2lVS1w4EtoT3dr4eOWO', name: 'Callum', rep: '5OSluWlAJntR1KG2pWaB', repName: 'Callum - Husky Trickster (Voice Library)', slug: 'callum', severity: 'dec31', library: true },
+  // ElevenLabs' own table lists this ID for Callum. It returns voice_not_found.
+  { id: 'fs2OqxduwXgp9foh2xjK', name: 'Callum replacement', rep: '5OSluWlAJntR1KG2pWaB', repName: 'Callum - Husky Trickster (Voice Library)', slug: 'callum', severity: 'dec31', library: true, broken: true },
   { id: 'JBFqnCBsd6RMkjVDRZzb', name: 'George', rep: '6WwXjDDEMyNmFG95zycZ', repName: 'Eldrin (Infinity)', slug: 'george', severity: 'dec31' },
   { id: 'onwK4e9ZLuTAKqWW03F9', name: 'Daniel', rep: 'fnYMz3F5gMEDGMWcH1ex', repName: 'Finley (Infinity)', slug: 'daniel', severity: 'dec31' },
   { id: 'IKne3meq5aSn9XLyUdCD', name: 'Charlie', rep: 'jSuBIjxMKhqIfb0wCK1F', repName: 'Baxter (Infinity)', slug: 'charlie', severity: 'dec31' },
@@ -129,7 +131,7 @@ function main(options) {
           file: relative, line, column: match.index + 1,
           voiceName: item.name, oldVoiceId: item.id, severity: item.severity,
           ...(item.severity === 'dec31'
-            ? { officialReplacementName: item.repName, officialReplacementId: item.rep }
+            ? { officialReplacementName: item.repName, officialReplacementId: item.rep, ...(item.library && { voiceLibraryReplacement: true }), ...(item.broken && { alreadyBroken: true }) }
             : { suggestedAlternativeName: item.repName, suggestedAlternativeId: item.rep }),
           guideUrl, auditionUrl,
         });
