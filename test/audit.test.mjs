@@ -39,6 +39,14 @@ for (const [name,id,category] of [
   assert.doesNotMatch(r.stdout,/unlogged/);
   assert.equal(readFileSync(path,'utf8'),body);
 });
+test('the broken Callum ID from the ElevenLabs table points to the working one',t=>{
+  const {root,run}=fixture(t);
+  writeFileSync(join(root,'config'),'fs2OqxduwXgp9foh2xjK');
+  const r=run();
+  assert.equal(r.status,1);
+  assert.match(r.stdout,/Callum replacement ID returns voice_not_found/);
+  assert.doesNotMatch(r.stdout,/expires December 31/);
+});
 test('migrated repo and embedded substrings pass',t=>{
   const {root,run}=fixture(t);
   writeFileSync(join(root,'config'),'OZ0L6eISlOejga3XjDFt 6WwXjDDEMyNmFG95zycZ prefixEXAVITQu4vr4xnSDxMaL');

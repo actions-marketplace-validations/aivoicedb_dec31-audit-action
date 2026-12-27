@@ -59,7 +59,7 @@ Open the workflow run summary for clean scans, findings or errors. For matches, 
 | Step output | Meaning |
 | --- | --- |
 | `findings` | Total occurrences, including repeated IDs on one line |
-| `dec31` | Occurrences of the 19 default IDs retiring December 31, 2026 |
+| `dec31` | Occurrences of the 19 default IDs retiring December 31, 2026, plus the broken Callum replacement ID from the ElevenLabs table |
 | `legacy` | Occurrences of Adam, Bella and eight older premade IDs for manual review |
 | `scanned-files` | Files read successfully as text |
 | `report-path` | Generated report directory under `RUNNER_TEMP` when requested and available |

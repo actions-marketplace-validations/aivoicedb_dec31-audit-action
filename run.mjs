@@ -44,7 +44,7 @@ function jobSummary(scanned, findings, dec31, directory, phone) {
     lines.push('', '| Voice | Hits | Review | Audition |', '|---|---:|---|---|');
     for (const {hit, count} of groups.values()) {
       const name = hit.officialReplacementName || hit.suggestedAlternativeName;
-      const status = hit.severity === 'dec31' ? 'Retires Dec 31, 2026' : 'Manual suggestion only';
+      const status = hit.alreadyBroken ? 'Returns voice_not_found' : hit.severity === 'dec31' ? 'Retires Dec 31, 2026' : 'Manual suggestion only';
       lines.push('| ' + hit.voiceName + ' | ' + count + ' | ' + status + ' | [' + name + '](' + hit.auditionUrl + ') |');
     }
     lines.push('', 'Check workspace access before deploying. Voice Library API access requires a paid plan. Retell needs a workspace voice ID.',
@@ -101,7 +101,9 @@ function main() {
   }
   jobSummary(scannedFiles,findings,dec31,directory,phone);
   for (const hit of findings.slice(0,50)) {
-    const message = hit.voiceName + (hit.severity === 'dec31'
+    const message = hit.voiceName + (hit.alreadyBroken
+      ? ' ID returns voice_not_found. Audition '+hit.officialReplacementName+' and use its ID instead.'
+      : hit.severity === 'dec31'
       ? ' expires December 31, 2026. Audition '+hit.officialReplacementName+' before migration.'
       : ' is an earlier legacy voice. Review the configured voice manually.');
     console.log('::error file='+escapeCommand(hit.file,true)+',line='+hit.line+'::'+escapeCommand(message));
